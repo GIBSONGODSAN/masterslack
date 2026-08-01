@@ -139,8 +139,8 @@ app.post("/api/evaluate-alert", async (req: Request, res: Response) => {
     const { alert_id, channel_id, channel_name, domain, raw_text, event_time } = req.body;
 
     // Simulate Confluence Search lookup and cache logic
-    const matchedRunbook = runbooksDatabase.find(rb => 
-      rb.title.toLowerCase().includes(domain.toLowerCase()) || 
+    const matchedRunbook = runbooksDatabase.find(rb =>
+      rb.title.toLowerCase().includes(domain.toLowerCase()) ||
       rb.content.toLowerCase().includes(domain.toLowerCase()) ||
       raw_text.toLowerCase().includes(rb.space_key.toLowerCase())
     ) || runbooksDatabase[0];
@@ -224,7 +224,7 @@ Evaluate if this alert is actionable or noise/spam. Extract key entities (servic
     // Fallback simulation when no API key configured
     cacheHits += 1;
     const isNoise = raw_text.toLowerCase().includes("backup completed") || raw_text.toLowerCase().includes("routine health check");
-    
+
     return res.json({
       alert_id: alert_id || `ALT-${Math.floor(Math.random() * 900000 + 100000)}`,
       channel_id: channel_id || "C0801DB_ALERTS",
@@ -232,7 +232,7 @@ Evaluate if this alert is actionable or noise/spam. Extract key entities (servic
       domain: domain || "database",
       is_actionable: !isNoise,
       severity: isNoise ? "P4" : (raw_text.toLowerCase().includes("critical") ? "P1" : "P2"),
-      incident_summary: isNoise 
+      incident_summary: isNoise
         ? "Informational notification. Dismissed as non-actionable routine noise."
         : `High priority alert in ${domain} domain on ${raw_text.includes("staging") ? "staging" : "production"}.`,
       extracted_entities: {
@@ -342,8 +342,8 @@ Determine:
 
     const incident = {
       incident_id: `INC-2026-${Math.floor(Math.random() * 9000 + 1000)}`,
-      title: dbAlert 
-        ? "PostgreSQL Connection Exhaustion causing Cascading Payment Failure" 
+      title: dbAlert
+        ? "PostgreSQL Connection Exhaustion causing Cascading Payment Failure"
         : "Correlated Operational Alert Cluster",
       root_cause_domain: dbAlert ? "database" : evaluations[0].domain,
       root_service: dbAlert ? dbAlert.extracted_entities.service : evaluations[0].extracted_entities.service,
@@ -386,8 +386,10 @@ async function startServer() {
     });
   }
 
-  app.listen(PORT, "0.0.0.0", () => {
-    console.log(`Server listening on http://0.0.0.0:${PORT}`);
+  const PORT = process.env.PORT || 8080;
+
+  app.listen(PORT, () => {
+    console.log(`Server running on ${PORT}`);
   });
 }
 
