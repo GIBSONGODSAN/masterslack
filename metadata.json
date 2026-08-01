@@ -1,0 +1,6 @@
+{
+  "name": "Slack Incident Automation Architect",
+  "description": "Production-ready Python multi-agent system for monitoring automated Slack alerts, cross-referencing Confluence incident runbooks, and escalating actionable intelligence to Shift Engineers.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
